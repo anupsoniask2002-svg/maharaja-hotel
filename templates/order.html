@@ -1,0 +1,57 @@
+<section id="room-service" class="wrap" aria-labelledby="service-heading">
+  <div class="service-intro">
+    <div>
+      <h1 id="service-heading">Room service</h1>
+      <p>Choose dishes for delivery to your room. Reception will confirm your order and delivery time.</p>
+      <a href="tel:+911544015955">Call reception</a>
+    </div>
+    <img src="assets/photos/restaurant-1200.webp" srcset="assets/photos/restaurant-600.webp 600w, assets/photos/restaurant-1200.webp 1200w" sizes="(max-width: 720px) 90vw, 44vw" alt="Maharaja Hotel’s restaurant with tables set for dinner" width="1200" height="800" fetchpriority="high">
+  </div>
+  <div class="menu-heading">
+    <h2>In-room menu</h2>
+    <p>Sample menu and prices. Ask reception about availability.</p>
+  </div>
+  <noscript>Enable JavaScript to prepare your order or call reception at +91 154 401 5955.</noscript>
+  <div class="menu-filters">
+    <div id="categories" role="group" aria-label="Menu category">
+      <button aria-pressed="true">All</button>
+      <button aria-pressed="false">Starters</button>
+      <button aria-pressed="false">Mains</button>
+      <button aria-pressed="false">Breads</button>
+      <button aria-pressed="false">Sweets &amp; Drinks</button>
+    </div>
+    <label><input id="veg" type="checkbox"> Veg only</label>
+  </div>
+  <div id="dishes"></div>
+  <section id="sets" aria-labelledby="sets-heading">
+    <h2 id="sets-heading">Suggested pairings</h2>
+    <div id="pairings"></div>
+  </section>
+  <div class="tray-wrap" hidden>
+    <button id="room-list" class="action" aria-haspopup="dialog">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 18a8 8 0 0 1 16 0M12 10V7m-2 0h4M4 21h16"/></svg>
+      <span>View order</span><span id="count"></span><strong></strong>
+    </button>
+  </div>
+  <div id="menu-status" role="status" aria-atomic="true"></div>
+</section>
+<template id="service-steps">
+  <div id="cart" hidden>
+    <div id="lines"></div>
+    <div id="total" class="guest-bill" role="status"></div>
+    <button type="button" class="action" id="checkout">Enter room details</button>
+    <button type="button" class="guest-link" id="browse">Back to menu</button>
+  </div>
+  <form id="service" autocomplete="off" hidden>
+    <button type="button" id="edit" class="guest-link">← Edit dishes</button>
+    <label for="room-number">Room number</label>
+    <input id="room-number" type="text" maxlength="8" placeholder="For example, 204" required>
+    <label for="resident-name">Name on the reservation</label>
+    <input id="resident-name" maxlength="80" required>
+    <label for="service-note">Special requests (optional)</label>
+    <textarea id="service-note" rows="3" maxlength="220" placeholder="For example, please bring two plates"></textarea>
+    <div class="guest-bill"><span>Estimated total</span><strong id="payable"></strong></div>
+    <button type="submit" class="action">Review room order</button>
+    <p class="guest-note">Please call reception to discuss any allergies before ordering.</p>
+  </form>
+</template>

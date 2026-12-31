@@ -1,0 +1,202 @@
+/* Guest requests */
+#order-panel [hidden], #room-service [hidden] { display: none !important }
+body:has(#order-panel[open]) { overflow: hidden }
+#order-panel {
+  width: min(100%, 490px);
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0 clamp(18px, 5vw, 34px) max(26px, env(safe-area-inset-bottom));
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  scroll-padding: 90px 0 28px;
+}
+#order-panel::backdrop { background: rgb(8 27 23 / 56%) }
+.guest-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+  background: var(--paper);
+}
+#order-title { font: 400 clamp(26px, 7.6vw, 35px)/1.12 var(--display); outline: 0; margin: 0 }
+#order-panel #close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--ink);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#order-panel #close:hover { background: var(--ink); color: var(--paper) }
+#order-panel label { display: block; margin: 16px 0 5px; font-size: 14px; font-weight: 700 }
+#order-panel :is(input, select, textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  border: 1px solid #bdb49e;
+  border-radius: 4px;
+  padding: 10px 11px;
+  background: #fffefa;
+  min-height: 46px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+}
+#order-panel textarea { resize: vertical }
+#order-panel :is(input,textarea):focus, #order-panel select:focus { outline: 2px solid var(--ink); outline-offset: 1px }
+#order-panel input:user-invalid { border-color: var(--red) }
+#order-panel small { color: #5b6055 }
+.guest-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+#order-panel input[type=date] { padding-inline: 8px; display: flex; align-items: center }
+.guest-bill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 14px;
+  margin: 22px 0 14px;
+  background: var(--sand);
+  border-radius: 4px;
+  font-size: 15px;
+}
+.guest-bill strong { font-size: 19px }
+#order-panel .action { width: 100%; margin: 10px 0 0; text-align: center }
+#order-panel .guest-note { margin: 14px auto 0; font-size: 14px; line-height: 1.45; text-align: center; color: #535a51; overflow-wrap: anywhere }
+#order-panel .guest-link, .service-intro a {
+  font-weight: 700; color: var(--red); min-height: 44px; display: inline-flex; align-items: center;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+#order-panel :is(#copy, #browse) { display: flex; margin: 10px auto 0 }
+#order-panel h3 { margin: 0; font: 400 25px/1.25 var(--display) }
+#review #review-heading { margin-block: 16px }
+#request-text { border-left: 3px solid var(--gold); padding-left: 15px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6 }
+#next-step { margin-block: 20px; font-size: 15px }
+#order-panel .tray-line { padding: 16px 0; border-bottom: 1px solid var(--line) }
+#order-panel .tray-line h3 { font-size: 22px }
+#order-panel .tray-line .dish-price { margin-top: 8px }
+#order-panel #list-copy { margin-top: 10px }
+
+/* In-room dining */
+#room-service { padding-block: clamp(30px, 4vw, 70px) clamp(44px, 7vw, 110px) }
+.service-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.03fr;
+  align-items: center;
+  gap: 6%;
+  padding-bottom: clamp(38px, 5vw, 78px);
+}
+.service-intro h1 { font-size: clamp(52px, 6.3vw, 87px); line-height: 1.04; letter-spacing: -.035em; margin: 0 }
+.service-intro p { font-size: clamp(16px, 1.28vw, 19px); max-width: 44ch; line-height: 1.65; margin: 20px 0 8px }
+.service-intro img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; height: auto; border-radius: 4px }
+#room-service h2 { font-size: clamp(34px, 4vw, 54px); margin: 0; line-height: 1.12 }
+.menu-heading { padding-top: 36px; border-top: 1px solid var(--line) }
+.menu-heading p { margin: 10px 0 0; font-size: 15px; line-height: 1.55 }
+.menu-filters, #categories, .menu-filters label { display: flex; align-items: center; flex-wrap: wrap }
+.menu-filters { justify-content: space-between; gap: 8px 24px; margin: 22px 0 32px; font-size: 15px }
+#categories { gap: 4px clamp(12px, 2vw, 34px) }
+#categories button, .menu-filters label {
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ink);
+}
+#categories button { padding: 0 3px; border-bottom: 2px solid transparent }
+#categories button:is([aria-pressed=true], :hover) { color: var(--red); border-color: var(--red) }
+.menu-filters label { gap: 10px }
+.menu-filters input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink) }
+#dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 6% }
+#dishes.filtered { grid-template-columns: minmax(0,1fr) }
+.dish-section > h3 { font: 400 clamp(27px, 2.5vw, 35px)/1.15 var(--display); color: var(--red); margin: 0 0 14px }
+.dish-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+.dish-item h4, .dish-pair h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font: 700 clamp(16px, 1.2vw, 18px)/1.35 DM, sans-serif;
+  margin: 0;
+}
+.dish-item p { margin: 5px 0 0; font-size: 14px; line-height: 1.45; max-width: 48ch; color: #53594f }
+.diet { display: inline-grid; place-items: center; flex-shrink: 0; border: 1px solid; color: #247343; width: 14px; height: 14px; transform: translateY(1px) }
+.diet::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor }
+.diet.meat { color: var(--red) }
+.diet.meat::before { border-radius: 0; clip-path: polygon(50% 0,100% 100%,0 100%) }
+.dish-price, .dish-step, #room-service .dish-add { display: flex; align-items: center; justify-content: space-between }
+.dish-price { gap: 5px; font-variant-numeric: tabular-nums }
+.dish-item .dish-price { flex-direction: column; align-items: flex-end }
+.dish-step, #room-service .dish-add { width: 108px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); font-weight: 700 }
+#room-service .dish-add { justify-content: center; min-height: 46px; font-size: 15px }
+.dish-step { background: var(--ink); color: var(--paper); font-size: 15px; border-color: transparent }
+.dish-step button { font-size: 21px; width: 43px; min-height: 44px; color: inherit }
+.dish-step button:focus-visible { outline-offset: -5px; outline-color: var(--paper) }
+#room-service .dish-add:hover { color: var(--paper); background: var(--ink) }
+#sets { margin-top: clamp(42px, 6vw, 74px) }
+#pairings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-top: 22px }
+.dish-pair { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 18px; align-content: space-between }
+.tray-wrap { position: sticky; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 3; margin-top: 28px; pointer-events: none }
+#room-list {
+  width: min(100%, 360px); min-height: 58px; margin-left: auto; padding: 10px 18px;
+  background: var(--ink); color: var(--paper); border: 1px solid var(--gold);
+  box-shadow: 0 6px 18px #281b162b; display: flex; gap: 10px; pointer-events: auto;
+}
+#room-list strong { margin-left: auto }
+#room-list:hover { background: #245444 }
+#count { font-weight: 700; font-size: 14px; line-height: 1; padding: 5px; min-width: 24px; background: var(--sand); color: var(--ink); border-radius: 30px }
+#menu-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+html:has(.tray-wrap:not([hidden])) { scroll-padding-bottom: 96px }
+@media (max-width: 940px) {
+  #dishes { grid-template-columns: minmax(0,1fr); gap: 28px }
+  #pairings { grid-template-columns: 1fr; gap: 0 }
+  .dish-pair { display: flex; align-items: center; justify-content: space-between }
+  .dish-pair .dish-price { gap: 18px }
+}
+@media (max-width: 720px) {
+  .service-intro { grid-template-columns: 1fr; gap: 16px }
+  .service-intro img { aspect-ratio: 1.85 }
+  .service-intro p { margin-top: 12px }
+  #categories { row-gap: 0 }
+  .menu-filters { gap: 5px; margin-bottom: 24px }
+  .menu-filters label { margin-left: 3px }
+  .dish-item { gap: 12px }
+  .dish-pair { display: grid; gap: 12px }
+}
+@media (max-width: 510px) {
+  #categories { display: contents }
+  .menu-filters { justify-content: flex-start; gap: 2px 12px }
+  .dish-step, #room-service .dish-add { width: 106px }
+}
+@media (max-width: 360px) {
+  .guest-dates { grid-template-columns: 1fr; gap: 0 }
+  .dish-item { display: block }
+  .dish-item .dish-price { flex-direction: row; align-items: center; margin-top: 12px }
+  #room-list { font-size: 14px; padding-inline: 10px; gap: 6px }
+  .service-intro h1 { font-size: 44px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes guest-in { from { transform: translateX(100%) } }
+  @keyframes guest-fade { from { opacity: 0; translate: 0 8px } }
+  #order-panel[open] { animation: guest-in .34s cubic-bezier(.2, .88, .3, 1) }
+  #order-panel[open] > :is(form, #review, #cart), .tray-wrap, #room-service .dish-section { animation: guest-fade .24s ease-out }
+}

@@ -1,53 +1,43 @@
-#home{overflow:clip}
-.leaves{display:none}
 @media(prefers-reduced-motion:no-preference){
-  :root{
-    --settle:cubic-bezier(.16,1,.3,1);
-    --spring:cubic-bezier(.2,1.55,.35,1);
-  }
+  :root{--settle:cubic-bezier(.16,1,.3,1)}
   html.elastic,html.elastic body{overscroll-behavior-y:none}
-  /* Extend each edge through the full elastic pull without adding scroll height. */
-  .elastic #home{box-shadow:0 -12vh var(--hero)}
-  .elastic footer{box-shadow:0 12vh var(--sand)}
-  @media(min-width:701px){
-    .elastic #home::after{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(6vw,88px);background:linear-gradient(var(--hero),transparent);pointer-events:none}
+  .elastic footer{box-shadow:0 12vh var(--ink);overflow:clip}
+  @keyframes bloom{from{opacity:0;transform:scale(.35) rotate(-15deg)}65%{transform:scale(1.08) rotate(3deg)}}
+  @keyframes spread{from{scale:0 1}}
+  @keyframes lift{from{opacity:0;translate:0 14px}}
+  @keyframes enter{from{translate:-100% 0}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes approach{from{transform:scale(1.045)}}
+  .ornament svg{animation:bloom .78s var(--settle)}
+  .ornament:before,.ornament:after{animation:spread .68s .08s var(--settle) backwards}
+  .hero-copy>*,.page-head h1,.stay-wrap{animation:lift .67s var(--settle) backwards}
+  .hero h1,.page-head h1{animation-delay:.07s}
+  .hero-copy p{animation-delay:.13s}
+  .hero-actions,.stay-wrap{animation-delay:.19s}
+  .hero-photos img:only-child:not([data-shown]){animation:approach 1.5s var(--settle)}
+  #site-header{transition:transform .32s var(--settle)}
+  .action,.text-link,.tabs button,.slider-tools button,.viewer-caption button,.drawer a{transition:color .22s,background-color .25s,border-color .25s,scale .28s var(--settle)}
+  .zoom img,.features img,.action .icon,.text-link .icon,.features .icon{transition:transform .64s var(--settle)}
+  .action:active,.slider-tools button:active,.tabs button:active{scale:.96}
+  .drawer[open]{animation:enter .4s var(--settle)}
+  .drawer[open] nav{animation:lift .42s .09s var(--settle) backwards}
+  dialog[open]::backdrop,.viewer[open],.view-photo img,.collection section:not([hidden]){animation:fade .32s ease-out}
+  @media(hover:hover){
+    .zoom:hover img,.features a:hover img{transform:scale(1.045)}
+    .features a:hover .icon,.text-link:hover .icon,.hero-actions .light:hover .icon{transform:translateX(4px)}
   }
-  footer{overflow:clip}
-  @keyframes settle-in{
-    from{opacity:0;translate:0 24px}
-  }
-  @keyframes unfold{
-    from{opacity:0;scale:.28;rotate:-16deg}
-    65%{scale:1.09;rotate:3deg}
-  }
-  @keyframes approach{from{transform:scale(1.075)}}
-  @keyframes grow{from{scale:0 1}}
-  @keyframes sweep{from{translate:-120% 0}to{translate:120% 0}}
-  @keyframes arrive{from{opacity:0;translate:0 -10px}}
-  @keyframes tap{0%{scale:.83}65%{scale:1.08}}
-  @keyframes shade{from{opacity:0}}
-  @keyframes reveal-step{from{opacity:0;translate:16px 0}}
-  .panorama{animation:approach 1.8s var(--settle);transform-origin:71% 57%}
-  .intro .ornament svg{animation:unfold .75s ease-out both}
-  .ornament:before,.ornament:after{animation:grow .7s .16s var(--settle) backwards;transform-origin:right}
-  .ornament:after{transform-origin:left}
-  .intro h1{animation:settle-in .8s .08s var(--settle) backwards}
-  .intro h1 span{animation:settle-in .8s .18s var(--settle) backwards}
-  .intro h1 span svg,.floral.blooming svg,.bloom.blooming{animation:unfold .77s .25s ease-out backwards}
-  .intro p{animation:settle-in .76s .26s var(--settle) backwards}
-  #reserve{animation:settle-in .75s .36s var(--settle) backwards}
   @keyframes drift{
     from{translate:0 0;opacity:0}
-    14%,82%{opacity:var(--alpha,.6)}
+    14%,82%{opacity:var(--alpha,.42)}
     to{translate:var(--travel) calc(100vh + 60px);opacity:0}
   }
   @keyframes flutter{
     from{transform:translateX(-4vw) rotate(-35deg) rotateY(15deg)}
     to{transform:translateX(4vw) rotate(95deg) rotateY(205deg)}
   }
-  .leaves{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+  .leaves{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;user-select:none}
   .leaves svg{
-    position:absolute;top:-30px;width:clamp(19px,2vw,32px);aspect-ratio:8/5;
+    fill:currentColor;position:absolute;top:-30px;width:clamp(19px,2vw,32px);aspect-ratio:8/5;
     animation:drift var(--fall) linear infinite,flutter var(--sway) ease-in-out infinite alternate;
     animation-delay:var(--start)
   }
@@ -58,53 +48,8 @@
   .leaves svg:nth-child(5){left:64%;--travel:28vw;--fall:17s;--sway:4.4s;--start:-11s;color:#66743b;scale:.85}
   .leaves svg:nth-child(6){left:20%;--travel:56vw;--fall:21s;--sway:5s;--start:-8s;color:#c78a23;--alpha:.42}
   @media(max-width:700px){.leaves svg:nth-child(n+5){display:none}}
-  @supports (animation-timeline:scroll()){
-    @keyframes follow{to{translate:0 9%;scale:1.14}}
-    @keyframes weave{to{translate:-120px 0}}
-    .panorama{animation:approach 1.8s var(--settle),follow linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
-    .trim{overflow:hidden}
-    .trim:before{content:"";display:block;width:calc(100% + 120px);height:100%;background:inherit;animation:weave linear both;animation-timeline:scroll(root)}
-  }
-
-  /* Small gestures and navigation */
-  header{transition:transform .32s var(--settle)}
-  nav a:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--red);scale:0 1;transform-origin:left;transition:scale .29s var(--settle)}
-  nav a:is([aria-current],:hover,:focus-visible):after{scale:1}
-  .brand img,.action,.order,.add,.step button,#categories button,#toggle span,#close,.pair img,.desk-link svg,.telephone svg,#room-choices .icon{
-    transition:scale .35s var(--spring),rotate .35s var(--settle),translate .35s var(--settle),transform .25s var(--settle),background-color .2s,color .2s
-  }
-  #room-choices button span{transition:translate .4s var(--settle)}
-  @media(hover:hover) and (pointer:fine){
-    .brand:hover img{scale:1.1;rotate:-5deg}
-    .action:hover,.order:hover,.add:hover{translate:0 -3px}
-    #room-choices button:hover span{translate:8px 0}
-    #room-choices button:hover .icon{translate:6px 0}
-    #close:hover{rotate:90deg}
-    .desk-link:hover svg,.telephone:hover svg{rotate:-18deg;scale:1.12}
-    .pair:hover img:first-child{translate:-4px -3px;rotate:-8deg}
-    .pair:hover img:nth-child(2){translate:4px -3px;rotate:8deg}
-    article img{transition:transform .52s var(--settle)}
-    article:hover img{transform:translateY(-6px) rotate(-3deg) scale(1.035)}
-  }
-  :is(.action,.order,.add,.step button,#categories button,#close):active{scale:.94;transition-duration:.09s}
-  .action{overflow:hidden;position:relative;isolation:isolate}
-  .action:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#fff4 50%,transparent 72%);translate:-120% 0}
-  .action:is(:hover,:focus-visible):before{animation:sweep .66s ease-out}
-  #categories button[aria-pressed=true],#room-list:not([hidden]){animation:tap .32s ease-out}
-  #count:not([hidden]){animation:tap .36s var(--settle)}
-  @media(max-width:800px){
-    nav.open{animation:arrive .28s var(--settle)}
-    nav.open a{animation:settle-in .38s var(--settle) backwards}
-    nav.open a:nth-child(2){animation-delay:.04s}
-    nav.open a:nth-child(3){animation-delay:.08s}
-    nav.open a:nth-child(4){animation-delay:.12s}
-  }
-  dialog[open]{animation:enter .36s var(--settle)}
-  dialog[open]::backdrop{animation:shade .24s ease-out}
-  dialog[open] :is(.guest-form,#review,#cart):not([hidden]){animation:reveal-step .34s var(--settle)}
-  #request-text{animation:settle-in .48s .05s var(--settle) backwards}
-  .guest-form :is(input,textarea,select){transition:box-shadow .2s,border-color .2s}
-  .guest-form :is(input,textarea,select):focus{box-shadow:0 0 0 5px #007c9915}
-  .bill strong{animation:arrive .3s var(--settle)}
 }
-.dish-flight{position:fixed;pointer-events:none;z-index:8;object-fit:cover;aspect-ratio:1;width:60px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 5px 16px #34260830}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

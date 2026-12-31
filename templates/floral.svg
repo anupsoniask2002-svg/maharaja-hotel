@@ -1,0 +1,9 @@
+    <symbol id="leaf" viewBox="0 0 32 20">
+      <path d="M5 15Q7 1 31 2Q22 23 5 15Z"/>
+      <path d="M5 15Q19 11 31 2Q22 23 5 15Z" fill="#4e280b" opacity=".22"/>
+      <path d="M1 18Q14 12 27 5M11 13l3-6M17 10l5 1" fill="none" stroke="#ffebb8" stroke-width="1.2"/>
+      <path d="M1 18l5-3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="lotus" viewBox="0 0 60 40">
+      <path d="M30 35Q14 19 30 2Q46 19 30 35ZM25 35Q8 31 9 10Q16 12 20 19Q20 29 25 35ZM35 35Q52 31 51 10Q44 12 40 19Q40 29 35 35ZM20 36Q3 36 1 21L8 24Q11 32 20 36ZM40 36Q57 36 59 21L52 24Q49 32 40 36Z"/>
+    </symbol>
