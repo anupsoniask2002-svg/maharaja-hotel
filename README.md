@@ -1,8 +1,10 @@
-# Maharaja Hotel
+# Maharaja Hotel Sri Ganganagar
 
 [Open the website](https://anupsoniask2002-svg.github.io/maharaja-hotel/)
 
 An illustrated North Indian restaurant website built with HTML, CSS and JavaScript. The sample menu includes vegetarian filters, meal pairings, a cart with rupee totals and a simulated delivery tracker.
+
+The [Google Maps listing](https://maps.app.goo.gl/NPa35xaKD4rY3LwV9) identifies the hotel on Suratgarh Road in Hardeep Colony, Sri Ganganagar, Rajasthan 335001. The [hotel website](https://mymaharajahotel.com/sgnr/index.html) lists the Madira Bar, contact details and nearby landmark. The illustrations, menu and delivery simulation belong to this demo.
 
 ![Illustrated palace and elephant](assets/scene.webp)
 

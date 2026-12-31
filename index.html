@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff2d7">
   <meta name="robots" content="noindex">
-  <title>Maharaja Hotel | North Indian Restaurant</title>
-  <meta name="description" content="Explore Maharaja Hotel’s illustrated sample menu of North Indian curries, tandoori dishes and biryani. Plan a meal and save your list.">
+  <title>Maharaja Hotel Sri Ganganagar | Restaurant &amp; Madira Bar</title>
+  <meta name="description" content="Find Maharaja Hotel on Suratgarh Road, Hardeep Colony, Sri Ganganagar. Get directions, call the hotel and explore an illustrated sample menu.">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="menu.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v4a2 2 0 0 1-2 2A19 19 0 0 1 2 5a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="sprig" viewBox="0 0 90 40">
       <path d="M2 27Q38 34 86 12Q45 36 2 27"/>
       <path d="M69 20Q82 19 87 27Q76 29 69 20M54 25Q65 27 69 35Q59 34 54 25M35 28Q42 31 44 39Q35 38 35 28M19 29Q23 35 14 38Q14 33 19 29M68 19Q68 8 78 5Q78 14 68 19M52 25Q47 15 58 8Q62 15 52 25M36 28Q22 27 21 18Q30 17 36 28M16 29Q4 28 3 20Q13 20 16 29"/>
@@ -35,6 +37,7 @@
         <a href="#menu">Menu</a>
         <a href="#kitchen">Our Kitchen</a>
         <a href="#pairings">Pairings</a>
+        <a href="#visit">Visit Us</a>
       </nav>
       <button class="order" aria-controls="order-panel" aria-haspopup="dialog">
         <svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span>My Order</span><b hidden id="count"></b>
@@ -48,14 +51,16 @@
       <div class="intro">
         <div class="ornament" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
         <h1>Maharaja <span><svg aria-hidden="true"><use href="#sprig"/></svg>Hotel<svg aria-hidden="true"><use href="#sprig"/></svg></span></h1>
-        <p>North Indian curries, smoky tandoor favourites and fragrant biryanis made for sharing.</p>
+        <p>Restaurant &amp; Madira Bar<br>
+          <a class="location" href="#visit"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Suratgarh Road, Sri Ganganagar</a>
+        </p>
         <a class="action" href="#menu">Explore Menu <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
       </div>
     </section>
     <div class="trim"></div>
     <section id="menu" class="wrap block">
       <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>Our Menu<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
-      <p class="note">Sample menu and prices in Indian rupees</p>
+      <p class="note">Sample dishes and prices in ₹. <a href="#visit">Contact the hotel</a> for today’s menu.</p>
       <div class="filters">
         <div id="categories" role="group" aria-label="Menu category">
           <button aria-pressed="true">All</button>
@@ -86,12 +91,27 @@
       <p class="note">Two dishes, one of each. Adjust quantities before checkout.</p>
       <div id="sets"></div>
     </section>
+    <section id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-inner">
+        <div>
+          <h2 id="visit-title">Visit Us</h2>
+          <h3>Maharaja Hotel Sri Ganganagar</h3>
+          <address>Suratgarh Road, Hardeep Colony<br>Sri Ganganagar, Rajasthan 335001, India</address>
+          <p>Near Nishan Singh Petrol Pump on NH&nbsp;62</p>
+        </div>
+        <div class="contact">
+          <a class="action" href="https://maps.app.goo.gl/NPa35xaKD4rY3LwV9" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Open in Google Maps</a>
+          <a class="telephone" href="tel:+911544015955"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+91 154 401 5955</a>
+          <a href="mailto:maharajahotelsgnr@gmail.com">maharajahotelsgnr@gmail.com</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="trim"></div>
     <div class="wrap foot">
       <a class="brand" href="#home"><img src="assets/palace.svg" width="54" height="50" alt=""><span>Maharaja<small>Hotel</small></span></a>
-      <p>Preview menu · No orders or payments are processed.</p>
+      <p>Restaurant demo · No orders or payments are processed.</p>
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>

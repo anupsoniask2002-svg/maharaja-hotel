@@ -95,6 +95,28 @@ strong{font-size:19px;white-space:nowrap}
 .pair>div{display:flex}
 .pair img{width:94px}
 .pair h3{flex:1;font-size:clamp(22px,1.85vw,30px)}
+.location,.telephone{display:inline-flex;align-items:center;gap:.38em}
+.location{color:var(--red);font-weight:700;min-height:44px;font-size:.94em}
+.location .icon{width:1.1em;height:1.1em}
+.note a,.location:hover,.contact a:not(.action):hover{text-decoration:underline;text-underline-offset:4px}
+#visit{background:var(--ink);color:var(--paper)}
+.visit-inner{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(48px,6vw,96px) 4%}
+#visit h2{color:#f6cf91;margin-bottom:24px}
+#visit address{font-size:clamp(16px,1.36vw,21px);font-style:normal;line-height:1.55;margin:12px 0}
+#visit address,#visit p{text-wrap:balance}
+#visit p{color:#f6cf91;font-size:15px}
+.contact{display:flex;flex-direction:column;align-items:center;gap:6px}
+.contact a{min-height:44px;display:inline-flex;align-items:center}
+.contact .action{background:var(--sand);color:var(--ink);gap:12px;min-height:54px;margin-bottom:12px}
+.contact .action:hover{background:var(--paper)}
+.telephone{font-size:22px;font-weight:700}
+#visit :focus-visible{outline-color:var(--sand)}
+@media(min-width:801px) and (max-width:1020px){nav{gap:2vw;font-size:15px}}
+@media(max-width:800px){
+  .visit-inner{flex-direction:column;text-align:center;gap:26px;padding-inline:0}
+  .contact a{font-size:15px}
+  .contact .telephone{font-size:21px}
+}
 footer{background:var(--sand)}
 .foot{gap:24px;padding-block:38px;font-size:15px;text-align:center}
 .foot a:last-child{font-weight:700}
