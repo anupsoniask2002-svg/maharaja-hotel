@@ -19,6 +19,7 @@
     } else {
       anchor = Math.min(y,anchor);
       if (y - anchor > 28) {
+        if(!menu.hidden)setMenu(false);
         header.classList.add('away');
         anchor = y;
       }
@@ -28,19 +29,26 @@
   window.addEventListener('resize',reveal);
   window.addEventListener('pageshow',reveal);
   header.addEventListener('focusin',reveal);
-  toggle.onclick=()=>{
-    reveal();
-    toggle.setAttribute('aria-expanded','true');
-    menu.showModal();
-    menu.querySelector('[data-dismiss]').focus();
-  };
-  menu.addEventListener('close',()=>{
-    toggle.setAttribute('aria-expanded','false');
-    reveal();
+  function setMenu(open) {
+    menu.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open) reveal();
+  }
+  toggle.onclick=()=>setMenu(menu.hidden);
+  function closeOutside(e) {
+    if(!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  }
+  document.addEventListener('click',closeOutside);
+  document.addEventListener('focusin',closeOutside);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !menu.hidden){
+      setMenu(false);
+      toggle.focus({preventScroll:true});
+    }
   });
-  menu.addEventListener('click',e=>{
-    if(e.target.closest('a') || (e.target===menu && e.clientX>menu.getBoundingClientRect().right)) menu.close();
-  });
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  window.addEventListener('pagehide',()=>setMenu(false));
   document.querySelectorAll('[data-dismiss]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   $('[data-top]').onclick=e=>{
     e.preventDefault();
@@ -78,7 +86,7 @@
       const photo=new Image();
       photo.alt=data.alt;
       photo.dataset.shown="";
-      photo.sizes='100vw';
+      photo.sizes=slides.firstElementChild.sizes;
       photo.srcset=data.set;
       photo.src=data.src;
       try{await photo.decode()}catch{if(!photo.naturalWidth)return}
@@ -93,7 +101,7 @@
       $('.slide-count b').textContent=String(i+1).padStart(2,'0');
     };
     document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>update(Number(b.dataset.slide)));
-    swipe($('.hero'),update);
+    swipe($('.panorama'),update);
   }
   const viewer=$('.viewer');
   if(viewer){

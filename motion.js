@@ -19,7 +19,7 @@
     previous=null;
   }
   function resist(delta){
-    if(!delta || document.querySelector('dialog[open], nav.open') || window.visualViewport?.scale>1)return;
+    if(!delta || document.querySelector('dialog[open], #site-menu:not([hidden])') || window.visualViewport?.scale>1)return;
     const atTop=scrollY<=0;
     const atBottom=scrollY+root.clientHeight>=root.scrollHeight-1;
     if(!(delta>0?atTop:atBottom)){

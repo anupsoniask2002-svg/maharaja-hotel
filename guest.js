@@ -90,9 +90,14 @@
   function review(source, subject, lines) {
     previous = source;
     const booking = source === 'booking';
-    const text = lines.join('\n');
+    const summary = $('#request-text');
+    summary.replaceChildren();
+    lines.forEach((line, index) => {
+      if (index) summary.append('\n');
+      summary.append(line);
+    });
+    const text = summary.textContent;
     $('#review-heading').textContent = booking ? 'Room reservation' : 'In-room dining';
-    $('#request-text').textContent = text;
     $('#next-step').textContent = booking
       ? 'Send the draft or call reception. Your stay is booked once the hotel confirms it.'
       : 'Send the draft or call reception to place your order. The hotel will confirm the price and delivery time.';
@@ -257,6 +262,7 @@
     </div>`;
   }
   // All menu markup below uses only the in-file dish list and integer quantities.
+  const photo = d => `<img class="dish-thumb" src="assets/dishes/${d.i}.webp" width="96" height="96" loading="lazy" alt="">`;
   const mark = d => `<span class="diet ${d.veg ? '' : 'meat'}" role="img" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
   const categories = [...document.querySelectorAll('#categories button')];
   $('#dishes').innerHTML = categories.slice(1).map(category => `
@@ -264,6 +270,7 @@
       <h3>${category.textContent}</h3>
       ${dishes.filter(d => d.category === category.textContent).map(d => `
         <article class="dish-item" data-dish="${d.i}">
+          ${photo(d)}
           <div><h4>${mark(d)}${d.name}</h4><p>${d.description}</p></div>
           <div class="dish-price"><strong>${rupees(d.price)}</strong><div data-controls="${d.i}"></div></div>
         </article>`).join('')}
@@ -271,7 +278,10 @@
   $('#pairings').innerHTML = pairs.map(([a,b],i) => {
     const first = dishes[a], second = dishes[b];
     return `<article class="dish-pair">
-      <h3>${mark(first)}${first.name} &amp; ${second.name}</h3>
+      <div class="pair-intro">
+        <div class="pair-photos">${photo(first)}${photo(second)}</div>
+        <h3>${mark(first)}${first.name} &amp; ${second.name}</h3>
+      </div>
       <div class="dish-price"><strong>${rupees(first.price + second.price)}</strong>
         <button class="dish-add" data-pair="${i}" aria-label="Add ${first.name} and ${second.name}">Add both +</button>
       </div>
@@ -291,8 +301,11 @@
     });
     $('#lines').innerHTML = count ? selected().map(d => `
       <div class="tray-line">
-        <h3>${d.name}</h3>
-        <div class="dish-price">${controls(d)}<strong>${rupees(d.price*quantities[d.i])}</strong></div>
+        ${photo(d)}
+        <div>
+          <h3>${d.name}</h3>
+          <div class="dish-price">${controls(d)}<strong>${rupees(d.price*quantities[d.i])}</strong></div>
+        </div>
       </div>`).join('') : '<p>Your order is empty. Choose dishes from the menu.</p>';
     $('#total').innerHTML = `<span>Estimated total</span><strong>${total()}</strong>`;
     $('#total').hidden = $('#checkout').hidden = !count;
@@ -369,6 +382,13 @@
   const validRoom = validate('#room-number', value =>
     /^[a-z]?\d{1,6}[a-z]?$/i.test(value) && /[1-9]/.test(value),
     'Enter your room number, for example 204 or 204A.');
+  function reviewDish(d) {
+    const line = document.createElement('span');
+    line.className = 'review-dish';
+    line.innerHTML = photo(d);
+    line.append(quantities[d.i] + ' × ' + d.name + ' — ' + rupees(quantities[d.i] * d.price));
+    return line;
+  }
   $('#service').onsubmit = event => {
     event.preventDefault();
     validResident();
@@ -378,7 +398,7 @@
     const note = $('#service-note').value.trim();
     review('service', 'Room service request · Room ' + number, [
       'Room ' + number + ' · ' + $('#resident-name').value.trim(), '',
-      ...selected().map(d => quantities[d.i] + ' × ' + d.name + ' — ' + rupees(quantities[d.i] * d.price)),
+      ...selected().map(reviewDish),
       'Estimated total  ' + total(), ...(note ? ['', note] : []), '',
       'Please confirm availability, the final price and delivery time.'
     ]);

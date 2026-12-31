@@ -1,11 +1,11 @@
 @media(prefers-reduced-motion:no-preference){
   :root{--settle:cubic-bezier(.16,1,.3,1)}
   html.elastic,html.elastic body{overscroll-behavior-y:none}
-  .elastic footer{box-shadow:0 12vh var(--ink);overflow:clip}
+  .elastic footer{box-shadow:0 12vh var(--sand);overflow:clip}
   @keyframes bloom{from{opacity:0;transform:scale(.35) rotate(-15deg)}65%{transform:scale(1.08) rotate(3deg)}}
   @keyframes spread{from{scale:0 1}}
   @keyframes lift{from{opacity:0;translate:0 14px}}
-  @keyframes enter{from{translate:-100% 0}}
+  @keyframes enter{from{opacity:0;translate:0 -8px;scale:.96}}
   @keyframes fade{from{opacity:0}}
   @keyframes approach{from{transform:scale(1.045)}}
   .ornament svg{animation:bloom .78s var(--settle)}
@@ -13,18 +13,19 @@
   .hero-copy>*,.page-head h1,.stay-wrap{animation:lift .67s var(--settle) backwards}
   .hero h1,.page-head h1{animation-delay:.07s}
   .hero-copy p{animation-delay:.13s}
-  .hero-actions,.stay-wrap{animation-delay:.19s}
+  .hero .action,.stay-wrap{animation-delay:.19s}
   .hero-photos img:only-child:not([data-shown]){animation:approach 1.5s var(--settle)}
   #site-header{transition:transform .32s var(--settle)}
-  .action,.text-link,.tabs button,.slider-tools button,.viewer-caption button,.drawer a{transition:color .22s,background-color .25s,border-color .25s,scale .28s var(--settle)}
+  .action,.text-link,.tabs button,.slider-tools button,.viewer-caption button,#site-menu a{transition:color .22s,background-color .25s,border-color .25s,scale .28s var(--settle)}
   .zoom img,.features img,.action .icon,.text-link .icon,.features .icon{transition:transform .64s var(--settle)}
   .action:active,.slider-tools button:active,.tabs button:active{scale:.96}
-  .drawer[open]{animation:enter .4s var(--settle)}
-  .drawer[open] nav{animation:lift .42s .09s var(--settle) backwards}
+  #site-menu:not([hidden]){animation:enter .22s var(--settle)}
+  #toggle span{transition:transform .23s var(--settle),opacity .2s}
+  .hero h1 span{animation:lift .75s .14s var(--settle) backwards}
   dialog[open]::backdrop,.viewer[open],.view-photo img,.collection section:not([hidden]){animation:fade .32s ease-out}
   @media(hover:hover){
     .zoom:hover img,.features a:hover img{transform:scale(1.045)}
-    .features a:hover .icon,.text-link:hover .icon,.hero-actions .light:hover .icon{transform:translateX(4px)}
+    .features a:hover .icon,.text-link:hover .icon,.hero .action:hover .icon{transform:translateX(4px)}
   }
   @keyframes drift{
     from{translate:0 0;opacity:0}

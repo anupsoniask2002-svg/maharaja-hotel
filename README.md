@@ -2,7 +2,7 @@
 
 [Visit the website](https://anupsoniask2002-svg.github.io/maharaja-hotel/)
 
-The three-line menu opens nine pages. Home, Rooms & suites, Dining, Gallery, Facilities, About us, Location, Contact and Room service each have a shareable HTML address. The in-room menu is available through navigation and Dining.
+The three-line menu opens a compact grid of nine pages. Home, Rooms & suites, Dining, Gallery, Facilities, About us, Location, Contact and Room service each have a shareable HTML address. The in-room menu is available through navigation and Dining.
 
 ## Guest requests
 
@@ -18,6 +18,8 @@ The gallery includes 24 real hotel and dining photos from the project collection
 - [Hotel website](https://mymaharajahotel.com/sgnr/index.html) for room categories, indicative tariffs, facilities, contact details and check-in times.
 - [Google Maps](https://maps.app.goo.gl/NPa35xaKD4rY3LwV9) for the address, location and hotel photo collection.
 - [Google Hotels](https://www.google.com/travel/hotels/entity/CgsIqfn0wYeMtbL9ARAB/reviews?hl=en) for the rating and [MakeMyTrip](https://www.makemytrip.com/hotels/review-of-hotel_maharaja-details-sri_ganganagar.html) for the dated guest review summaries. These values are snapshots.
+
+The sample menu uses separate [credited dish photos](assets/dishes/credits.txt) in the dish list, pairings, shopping cart and final review. They illustrate the dishes and do not show this hotel’s actual servings. Email drafts and copied requests use plain text.
 
 ## Development
 

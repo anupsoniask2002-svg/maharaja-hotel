@@ -12,6 +12,10 @@ const directions='https://www.google.com/maps/dir/?api=1&amp;destination=29.9074
 const reviews='https://www.google.com/travel/hotels/entity/CgsIqfn0wYeMtbL9ARAB/reviews?hl=en'
 const address='Suratgarh Road, Hardeep Colony,<br>Sri Ganganagar, Rajasthan 335001, India'
 const glyphs={
+ home:'M3 11L12 3l9 8M5 10v11h5v-7h4v7h5V10',
+ dining:'M4 3v5q0 3 3 3t3-3V3M7 3v18M19 21V3q-5 3-5 11h5',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.3',
+ facilities:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  arrow:'M3 12h18m-7-7 7 7-7 7',
  back:'M21 12H3m7-7-7 7 7 7',
  close:'M5 5l14 14M5 19 19 5',
@@ -44,6 +48,8 @@ const glyphs={
 }
 const icon=(key)=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[key]+'"/></svg>'
 const ornament='<div class="ornament" aria-hidden="true"><svg><use href="#lotus"/></svg></div>'
+const sprig='<svg aria-hidden="true"><use href="#sprig"/></svg>'
+const menuIcons={index:'home',rooms:'bed',dining:'dining',gallery:'gallery',facilities:'facilities',about:'info',location:'pin',contact:'phone',order:'bell'}
 const logo='<a class="brand" href="index.html" aria-label="Maharaja Hotel home"><img width="54" height="50" src="assets/palace.svg" alt=""><span>Maharaja<small>Hotel</small></span></a>'
 const outside=' target="_blank" rel="noopener noreferrer"'
 const action=(link,label,ic='arrow',cls='')=>'<a class="action '+cls+'" href="'+link+'"'+(link.startsWith('https:')?outside:'')+'>'+label+icon(ic)+'</a>'
@@ -91,49 +97,50 @@ function head(title,sub=''){
 }
 function layout(key,description,body){
  const title=(key==='index'?'':pages[key]+' | ')+hotel+' · Sri Ganganagar'
- const links=Object.entries(pages).map(([p,name])=>`<a href="${p}.html"${p===key?' aria-current="page"':''}>${name}${icon('next')}</a>`).join('')
+ const shortcuts=['index','rooms','dining','location'].map(p=>`<a href="${p}.html"${p===key?' aria-current="page"':''}>${p==='rooms'?'Rooms':p==='location'?'Visit Us':pages[p]}</a>`).join('')
+ const links=Object.entries(pages).map(([p,name])=>`<a href="${p}.html"${p===key?' aria-current="page"':''}>${icon(menuIcons[p])}${p==='rooms'?'Rooms':name}</a>`).join('')
  return `<!doctype html>
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf1">
+  <meta name="theme-color" content="#fff2d8">
   <meta name="robots" content="noindex">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
-  <link rel="stylesheet" href="guest.css?v=1">
-  <link rel="stylesheet" href="motion.css?v=5">
-  <script defer src="site.js?v=1"></script>
-  <script defer src="guest.js?v=1"></script>
-  <script defer src="motion.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="guest.css?v=2">
+  <link rel="stylesheet" href="motion.css?v=6">
+  <script defer src="site.js?v=2"></script>
+  <script defer src="guest.js?v=2"></script>
+  <script defer src="motion.js?v=4"></script>
 </head>
 <body class="page-${key}">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">${read('templates/floral.svg')}</svg>
   <a class="skip" href="#main">Skip to content</a>
   <header id="site-header">
     <div class="wrap mast">
-      <button type="button" id="toggle" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
       ${logo}
-      <div class="quick"><a class="reception" href="${tel}" aria-label="Call reception">${icon('phone')}<span>${phone}</span></a><button type="button" class="action" data-book aria-haspopup="dialog">${icon('calendar')}<span class="long">Reserve a room</span><span class="short">Book now</span></button></div>
+      <div class="shortcuts">${shortcuts}</div>
+      <div class="quick">
+       ${key==='index'?`<a class="action" href="order.html">${icon('bell')}Room Service</a>`:reserve('Reserve a Room')}
+       <button type="button" id="toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+       <nav id="site-menu" aria-label="Main" hidden>${links}</nav>
+      </div>
     </div>
   </header>
-  <dialog class="drawer" id="site-menu" aria-label="Hotel menu">
-    <div class="drawer-head">${logo}<button type="button" data-dismiss aria-label="Close menu">${icon('close')}</button></div>
-    <nav aria-label="Main">${links}</nav>
-    <a href="${tel}" class="call-link">${icon('phone')}${phone}</a>
-  </dialog>
   <div class="leaves" aria-hidden="true">${'<svg><use href="#leaf"/></svg>'.repeat(6)}</div>
   <main id="main" tabindex="-1">${body}</main>
   <footer>
-   <div class="wrap foot">
-    <div>${logo}<p>${address}</p><a class="text-link" href="${directions}"${outside}>Get directions ${icon('external')}</a></div>
+   <div class="foot-band"><div class="wrap foot">
+    <div><h2>Maharaja Hotel</h2><p>${address}</p><a class="text-link" href="${directions}"${outside}>Get directions ${icon('external')}</a></div>
     <div><h2>Explore</h2><div class="foot-links">${['rooms','dining','facilities','gallery','about','location','contact'].map(k=>'<a href="'+k+'.html">'+pages[k]+'</a>').join('')}</div></div>
     <div><h2>Reception</h2><a class="foot-contact" href="${tel}">${icon('phone')}${phone}</a><a class="foot-contact" href="mailto:${email}">${icon('mail')}${email}</a></div>
-   </div>
-   <div class="wrap bottom"><small>© Maharaja Hotel Sri Ganganagar</small><a href="#site-header" data-top>Back to top ↑</a></div>
+   </div></div>
+   <div class="trim" aria-hidden="true"></div>
+   <div class="wrap bottom">${logo}<p>Room reservations and dining requests are confirmed by the hotel.</p><a href="#site-header" data-top>Back to top ↑</a></div>
   </footer>
 </body>
 </html>`
@@ -152,20 +159,23 @@ const dateField=(key,label)=>`<label class="date-field">${icon('calendar')}<span
 const homeCards=[['rooms','super','Rooms & suites'],['dining','restaurant','Dining & bar'],['gallery','lobby','Hotel gallery']]
 render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel on Suratgarh Road in Sri Ganganagar, Rajasthan.',`
   <section class="hero" aria-label="Maharaja Hotel" aria-roledescription="carousel">
-   <div class="hero-photos" data-slides='${JSON.stringify(slides)}'>${photo('suite','100vw',true)}</div>
-   <div class="wrap hero-inner">
-     <div class="hero-copy">
-      <a class="place" href="location.html">${icon('pin')} Sri Ganganagar, Rajasthan</a>
-      <h1>Maharaja Hotel</h1>
-      <p>Rooms, restaurant &amp; Madira Bar</p>
-      <div class="hero-actions">${action('rooms.html','Explore rooms','arrow','light')}${action('gallery.html','View gallery','gallery','glass')}</div>
-     </div>
+   <div class="hero-copy">
+     ${ornament}
+     <h1>Maharaja <span>${sprig}Hotel${sprig}</span></h1>
+     <p>Rooms, Restaurant &amp; Madira Bar<br>
+       <a class="place" href="location.html">${icon('pin')}Suratgarh Road, Sri Ganganagar</a>
+     </p>
+     ${reserve('Reserve a Room')}
+   </div>
+   <div class="panorama">
+     <div class="hero-photos" data-slides='${JSON.stringify(slides)}'>${photo('suite','(max-width:700px) 92vw, 49vw',true)}</div>
      <div class="slider-tools">
-       <span class="slide-caption" aria-live="polite">Maharaja Suite</span>
+       <a class="slide-caption" aria-live="polite" href="gallery.html">Maharaja Suite</a>
        <div class="slider-controls"><button data-slide="-1" aria-label="Previous view">${icon('prev')}</button><span class="slide-count"><b>01</b><i></i>04</span><button data-slide="1" aria-label="Next view">${icon('next')}</button></div>
      </div>
    </div>
   </section>
+  <div class="trim" aria-hidden="true"></div>
   <div class="wrap stay-wrap">
     <form id="stay-search" aria-label="Plan your stay">
      ${dateField('arrival','Check-in')}${dateField('departure','Check-out')}
@@ -174,7 +184,7 @@ render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel o
     </form>
   </div>
   <section class="wrap discover">
-    ${ornament}<h2>Discover Maharaja</h2>
+    <h2 class="floral">${sprig}Discover Maharaja${sprig}</h2>
     <div class="features">${homeCards.map(([page,pic,title])=>`<a href="${page}.html"><div class="feature-img">${photo(pic,'(max-width:680px) 90vw, 30vw')}</div><h3>${title}${icon('arrow')}</h3></a>`).join('')}</div>
     <div class="home-note"><p>28 rooms on Suratgarh Road, with free Wi-Fi, on-site parking and 24-hour room service.</p><a class="text-link" href="facilities.html">See all facilities ${icon('arrow')}</a></div>
   </section>`)
