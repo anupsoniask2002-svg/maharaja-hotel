@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff2d7">
+  <meta name="robots" content="noindex">
+  <title>Maharaja Hotel | North Indian Restaurant</title>
+  <meta name="description" content="Explore Maharaja Hotel’s illustrated sample menu of North Indian curries, tandoori dishes and biryani. Plan a meal and save your list.">
+  <link rel="icon" href="assets/palace.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="menu.js?v=3"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="sprig" viewBox="0 0 90 40">
+      <path d="M2 27Q38 34 86 12Q45 36 2 27"/>
+      <path d="M69 20Q82 19 87 27Q76 29 69 20M54 25Q65 27 69 35Q59 34 54 25M35 28Q42 31 44 39Q35 38 35 28M19 29Q23 35 14 38Q14 33 19 29M68 19Q68 8 78 5Q78 14 68 19M52 25Q47 15 58 8Q62 15 52 25M36 28Q22 27 21 18Q30 17 36 28M16 29Q4 28 3 20Q13 20 16 29"/>
+      <path d="M38 18Q27 17 29 7Q33 7 36 10Q34 5 40 1Q45 7 42 11Q46 7 49 8Q49 17 38 18L40 28Z"/>
+      <circle cx="59" cy="3" r="2"/><circle cx="84" cy="11" r="3"/>
+    </symbol>
+    <symbol id="lotus" viewBox="0 0 60 40">
+      <path d="M30 35Q14 19 30 2Q46 19 30 35ZM25 35Q8 31 9 10Q16 12 20 19Q20 29 25 35ZM35 35Q52 31 51 10Q44 12 40 19Q40 29 35 35ZM20 36Q3 36 1 21L8 24Q11 32 20 36ZM40 36Q57 36 59 21L52 24Q49 32 40 36Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#menu">Skip to menu</a>
+  <header id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Maharaja Hotel home"><img src="assets/palace.svg" width="54" height="50" alt=""><span>Maharaja<small>Hotel</small></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#kitchen">Our Kitchen</a>
+        <a href="#pairings">Pairings</a>
+      </nav>
+      <button class="order" aria-controls="order-panel" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span>My Order</span><b hidden id="count"></b>
+      </button>
+      <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="Welcome">
+      <img class="panorama" src="assets/scene.webp" fetchpriority="high" width="1774" height="887" alt="A bejewelled elephant in a red saddlecloth walking beside a lakeside palace.">
+      <div class="intro">
+        <div class="ornament" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
+        <h1>Maharaja <span><svg aria-hidden="true"><use href="#sprig"/></svg>Hotel<svg aria-hidden="true"><use href="#sprig"/></svg></span></h1>
+        <p>North Indian curries, smoky tandoor favourites and fragrant biryanis made for sharing.</p>
+        <a class="action" href="#menu">Explore Menu <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <div class="trim"></div>
+    <section id="menu" class="wrap block">
+      <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>Our Menu<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+      <p class="note">Sample menu and prices in Indian rupees</p>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="Menu category">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Starters</button>
+          <button aria-pressed="false">Mains</button>
+          <button aria-pressed="false">Breads</button>
+          <button aria-pressed="false">Sweets &amp; Drinks</button>
+        </div>
+        <label><input type="checkbox" id="veg"> Veg only</label>
+      </div>
+      <noscript>Enable JavaScript to browse the interactive menu and prepare your list.</noscript>
+      <div id="dishes"></div>
+    </section>
+    <section id="kitchen">
+      <div class="wrap kitchen-inner">
+        <img loading="lazy" width="750" height="500" src="assets/kitchen.webp" alt="Illustrated clay tandoor beside a brass spice box.">
+        <div>
+          <svg class="bloom" aria-hidden="true"><use href="#lotus"/></svg>
+          <h2>Our Kitchen</h2>
+          <p>Two kinds of heat give this menu its character. The fierce heat of the tandoor blisters naan and chars the edges of paneer. A gentle simmer turns black lentils into velvety dal makhani.</p>
+          <p>Try them together. Tear off a corner of garlic naan and scoop up the dal while both are warm.</p>
+          <a href="#pairings">Find a pairing <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="pairings" class="wrap block">
+      <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>Pairings<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+      <p class="note">Two dishes, one of each. Adjust quantities before checkout.</p>
+      <div id="sets"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="trim"></div>
+    <div class="wrap foot">
+      <a class="brand" href="#home"><img src="assets/palace.svg" width="54" height="50" alt=""><span>Maharaja<small>Hotel</small></span></a>
+      <p>Preview menu · No orders or payments are processed.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <dialog id="order-panel" aria-labelledby="order-title">
+    <div class="order-head"><h2 id="order-title" tabindex="-1">My Order</h2><button aria-label="Close order" id="close" autofocus>×</button></div>
+    <div id="cart">
+      <button hidden id="track">Track last order <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div id="lines"></div>
+      <div id="summary">
+        <div id="total"></div>
+        <button class="action" id="checkout">Continue to delivery <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="copy">Copy order list</button>
+        <textarea id="list-copy" readonly aria-label="Order list for manual copying" hidden></textarea>
+        <a href="#menu" id="browse">Browse menu</a>
+      </div>
+    </div>
+    <form id="delivery" hidden autocomplete="off">
+      <button type="button" id="edit">← Edit order</button>
+      <h3>Where should we deliver?</h3>
+      <p>Use your location or enter a delivery address below.</p>
+      <button type="button" id="locate">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
+        <span>Use current location</span>
+      </button>
+      <p id="gps-note" role="status"></p>
+      <button type="button" hidden id="remove-pin">Remove location</button>
+      <label for="address" id="address-label">Delivery address</label>
+      <textarea id="address" rows="3" maxlength="240" placeholder="House or flat, street, locality, city and PIN code" aria-describedby="address-error" required></textarea>
+      <p id="address-error" role="alert"></p>
+      <p class="privacy">Your location stays on this page. You can also use a sample address.</p>
+      <div class="bill"><span>Order total</span><strong id="payable"></strong></div>
+      <button class="action" type="submit" id="place">Place order <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="disclaimer">Demo checkout · No payment or real delivery</p>
+    </form>
+    <section hidden id="confirmation" aria-label="Delivery progress">
+      <div class="celebrate" aria-hidden="true">
+        <svg viewBox="0 0 230 132">
+          <g fill="#b53b22"><path d="M26 56q8 0 8-12 0 12 8 12-8 0-8 12 0-12-8-12M186 30q9 0 9-12 0 12 9 12-9 0-9 12 0-12-9-12"/></g>
+          <g fill="#db9036"><circle cx="58" cy="25" r="3"/><circle cx="205" cy="81" r="3"/><circle cx="38" cy="100" r="3"/><path d="M76 7l5 12-10-8m95 55 16-8-7 12"/></g>
+          <circle cx="115" cy="65" r="57" fill="#f8e5ba"/>
+          <circle cx="115" cy="65" r="51" fill="none" stroke="#b3863d" stroke-dasharray="2 5"/>
+          <circle cx="115" cy="65" r="44"/>
+          <path class="tick" d="M94 65l15 15 28-31" fill="none" stroke="#fff6d9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 id="arrival">Arriving in 15 minutes</h3>
+      <p id="estimate"></p>
+      <div class="progress"><div id="progress-line"></div></div>
+      <ol id="steps"><li>Confirmed</li><li>Preparing</li><li>On the way</li><li>Delivered</li></ol>
+      <div class="receipt">
+        <div><strong id="receipt-number"></strong><span id="countdown" role="timer" aria-label="Time remaining"></span></div>
+        <p id="receipt-items"></p>
+        <p id="destination"></p>
+      </div>
+      <p class="disclaimer">Demo tracking · No real delivery or charge</p>
+      <button class="action" id="done">Back to menu</button>
+    </section>
+  </dialog>
+  <div role="status" id="status" aria-atomic="true"></div>
+</body>
+</html>
