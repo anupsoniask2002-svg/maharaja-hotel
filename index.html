@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff2d7">
   <meta name="robots" content="noindex">
-  <title>Maharaja Hotel Sri Ganganagar | Restaurant &amp; Madira Bar</title>
-  <meta name="description" content="Find Maharaja Hotel on Suratgarh Road, Hardeep Colony, Sri Ganganagar. Get directions, call the hotel and explore an illustrated sample menu.">
+  <title>Maharaja Hotel Sri Ganganagar | Rooms &amp; Dining</title>
+  <meta name="description" content="Find Maharaja Hotel on Suratgarh Road, Hardeep Colony, Sri Ganganagar. Request a room reservation, see room rates and choose dishes for in-room dining.">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="menu.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="menu.js?v=5"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="tray" viewBox="0 0 24 24"><path d="M2 18h20M4 18a8 8 0 0 1 16 0M12 10V7m-2 0h4M4 21h16"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v4a2 2 0 0 1-2 2A19 19 0 0 1 2 5a2 2 0 0 1 2-2Z"/></symbol>
@@ -28,19 +29,18 @@
       <path d="M30 35Q14 19 30 2Q46 19 30 35ZM25 35Q8 31 9 10Q16 12 20 19Q20 29 25 35ZM35 35Q52 31 51 10Q44 12 40 19Q40 29 35 35ZM20 36Q3 36 1 21L8 24Q11 32 20 36ZM40 36Q57 36 59 21L52 24Q49 32 40 36Z"/>
     </symbol>
   </svg>
-  <a class="skip" href="#menu">Skip to menu</a>
+  <a class="skip" href="#rooms">Skip to rooms</a>
   <header id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="Maharaja Hotel home"><img src="assets/palace.svg" width="54" height="50" alt=""><span>Maharaja<small>Hotel</small></span></a>
       <nav id="navigation" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
-        <a href="#menu">Menu</a>
-        <a href="#kitchen">Our Kitchen</a>
-        <a href="#pairings">Pairings</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#menu">Dining</a>
         <a href="#visit">Visit Us</a>
       </nav>
       <button class="order" aria-controls="order-panel" aria-haspopup="dialog">
-        <svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span>My Order</span><b hidden id="count"></b>
+        <svg class="icon" aria-hidden="true"><use href="#tray"/></svg><span>Room Service</span><b hidden id="count"></b>
       </button>
       <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
     </div>
@@ -51,16 +51,36 @@
       <div class="intro">
         <div class="ornament" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
         <h1>Maharaja <span><svg aria-hidden="true"><use href="#sprig"/></svg>Hotel<svg aria-hidden="true"><use href="#sprig"/></svg></span></h1>
-        <p>Restaurant &amp; Madira Bar<br>
+        <p>Rooms, Restaurant &amp; Madira Bar<br>
           <a class="location" href="#visit"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Suratgarh Road, Sri Ganganagar</a>
         </p>
-        <a class="action" href="#menu">Explore Menu <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        <button class="action" id="reserve" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#calendar"/></svg>Reserve a Room</button>
       </div>
     </section>
     <div class="trim"></div>
+    <section id="rooms" class="wrap block" aria-labelledby="rooms-heading">
+      <img src="assets/reception.webp" width="760" height="760" alt="Illustration of a brass room key and bell at reception" loading="lazy">
+      <div class="room-options">
+        <h2 id="rooms-heading">Rooms &amp; Suites</h2>
+        <p>Check-in from 1 pm · Check-out by 11 am</p>
+        <div id="room-choices">
+          <button data-room="Deluxe" data-single="2875" data-double="3350" aria-haspopup="dialog">
+            <span>Deluxe</span><small>From ₹2,875</small><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button data-room="Super Deluxe" data-single="3475" data-double="3850" aria-haspopup="dialog">
+            <span>Super Deluxe</span><small>From ₹3,475</small><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button data-room="Maharaja Suite" data-single="3575" data-double="3950" aria-haspopup="dialog">
+            <span>Maharaja Suite</span><small>From ₹3,575</small><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <p class="rate-note">Choose a room to request your dates. Rates shown are per night for one guest. The hotel confirms availability and the final price.</p>
+        <a class="desk-link" href="tel:+911544015955"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call reception</a>
+      </div>
+    </section>
     <section id="menu" class="wrap block">
-      <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>Our Menu<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
-      <p class="note">Sample dishes and prices in ₹. <a href="#visit">Contact the hotel</a> for today’s menu.</p>
+      <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>In-Room Dining<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+      <p class="note">Staying with us? Add dishes and open Room Service to enter your room number.<br>Sample menu and prices. Reception confirms your order.</p>
       <div class="filters">
         <div id="categories" role="group" aria-label="Menu category">
           <button aria-pressed="true">All</button>
@@ -73,6 +93,7 @@
       </div>
       <noscript>Enable JavaScript to browse the interactive menu and prepare your list.</noscript>
       <div id="dishes"></div>
+      <button class="action" hidden id="room-list" aria-haspopup="dialog"></button>
     </section>
     <section id="kitchen">
       <div class="wrap kitchen-inner">
@@ -88,7 +109,7 @@
     </section>
     <section id="pairings" class="wrap block">
       <h2 class="floral"><svg aria-hidden="true"><use href="#sprig"/></svg>Pairings<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
-      <p class="note">Two dishes, one of each. Adjust quantities before checkout.</p>
+      <p class="note">Two dishes, one of each. Adjust quantities in Room Service.</p>
       <div id="sets"></div>
     </section>
     <section id="visit" aria-labelledby="visit-title">
@@ -111,63 +132,67 @@
     <div class="trim"></div>
     <div class="wrap foot">
       <a class="brand" href="#home"><img src="assets/palace.svg" width="54" height="50" alt=""><span>Maharaja<small>Hotel</small></span></a>
-      <p>Restaurant demo · No orders or payments are processed.</p>
+      <p>Room reservations and dining requests are confirmed by the hotel.</p>
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
   <dialog id="order-panel" aria-labelledby="order-title">
-    <div class="order-head"><h2 id="order-title" tabindex="-1">My Order</h2><button aria-label="Close order" id="close" autofocus>×</button></div>
-    <div id="cart">
-      <button hidden id="track">Track last order <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div class="order-head">
+      <h2 id="order-title" tabindex="-1">Room Service</h2>
+      <button aria-label="Close" id="close" autofocus>×</button>
+    </div>
+    <form id="booking" class="guest-form" hidden>
+      <p>Choose your stay at Maharaja Hotel, Sri Ganganagar.</p>
+      <label for="room-type">Room type</label>
+      <select id="room-type" required></select>
+      <div class="dates">
+        <div><label for="checkin">Check-in</label>
+          <input id="checkin" type="date" required><small>From 1 pm</small></div>
+        <div><label for="checkout-date">Check-out</label>
+          <input id="checkout-date" type="date" required><small>By 11 am</small></div>
+      </div>
+      <label for="guests">Guests</label>
+      <input id="guests" type="number" min="1" step="1" inputmode="numeric" value="1" required>
+      <div id="stay-price" class="bill" role="status"></div>
+      <label for="guest-name">Guest name</label>
+      <input id="guest-name" autocomplete="name" maxlength="80" required>
+      <label for="guest-phone">Phone number</label>
+      <input id="guest-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="Include country code if outside India" required>
+      <button class="action" type="submit">Review reservation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="fine">The hotel confirms your room and final price after you contact reception.</p>
+    </form>
+    <div id="cart" hidden>
       <div id="lines"></div>
       <div id="summary">
         <div id="total"></div>
-        <button class="action" id="checkout">Continue to delivery <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button id="copy">Copy order list</button>
-        <textarea id="list-copy" readonly aria-label="Order list for manual copying" hidden></textarea>
-        <a href="#menu" id="browse">Browse menu</a>
+        <button class="action" id="checkout">Enter room details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <a href="#menu" id="browse">Browse the menu</a>
       </div>
     </div>
-    <form id="delivery" hidden autocomplete="off">
-      <button type="button" id="edit">← Edit order</button>
-      <h3>Where should we deliver?</h3>
-      <p>Use your location or enter a delivery address below.</p>
-      <button type="button" id="locate">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
-        <span>Use current location</span>
-      </button>
-      <p id="gps-note" role="status"></p>
-      <button type="button" hidden id="remove-pin">Remove location</button>
-      <label for="address" id="address-label">Delivery address</label>
-      <textarea id="address" rows="3" maxlength="240" placeholder="House or flat, street, locality, city and PIN code" aria-describedby="address-error" required></textarea>
-      <p id="address-error" role="alert"></p>
-      <p class="privacy">Your location stays on this page. You can also use a sample address.</p>
-      <div class="bill"><span>Order total</span><strong id="payable"></strong></div>
-      <button class="action" type="submit" id="place">Place order <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      <p class="disclaimer">Demo checkout · No payment or real delivery</p>
+    <form id="service" class="guest-form" hidden autocomplete="off">
+      <button type="button" id="edit" class="back">← Edit dishes</button>
+      <h3>Which room are you in?</h3>
+      <p>Room service is for guests currently staying at Maharaja Hotel.</p>
+      <label for="room-number">Room number</label>
+      <input id="room-number" type="text" maxlength="10" placeholder="For example, 204" required>
+      <label for="resident-name">Name on the reservation</label>
+      <input id="resident-name" maxlength="80" required>
+      <label for="service-note">Special requests (optional)</label>
+      <textarea id="service-note" rows="3" maxlength="220" placeholder="For example, please bring two plates"></textarea>
+      <div class="bill"><span>Estimated total</span><strong id="payable"></strong></div>
+      <button type="submit" class="action">Review room order <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="fine">Reception will confirm the dishes, price and timing.</p>
     </form>
-    <section hidden id="confirmation" aria-label="Delivery progress">
-      <div class="celebrate" aria-hidden="true">
-        <svg viewBox="0 0 230 132">
-          <g fill="#b53b22"><path d="M26 56q8 0 8-12 0 12 8 12-8 0-8 12 0-12-8-12M186 30q9 0 9-12 0 12 9 12-9 0-9 12 0-12-9-12"/></g>
-          <g fill="#db9036"><circle cx="58" cy="25" r="3"/><circle cx="205" cy="81" r="3"/><circle cx="38" cy="100" r="3"/><path d="M76 7l5 12-10-8m95 55 16-8-7 12"/></g>
-          <circle cx="115" cy="65" r="57" fill="#f8e5ba"/>
-          <circle cx="115" cy="65" r="51" fill="none" stroke="#b3863d" stroke-dasharray="2 5"/>
-          <circle cx="115" cy="65" r="44"/>
-          <path class="tick" d="M94 65l15 15 28-31" fill="none" stroke="#fff6d9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h3 id="arrival">Arriving in 15 minutes</h3>
-      <p id="estimate"></p>
-      <div class="progress"><div id="progress-line"></div></div>
-      <ol id="steps"><li>Confirmed</li><li>Preparing</li><li>On the way</li><li>Delivered</li></ol>
-      <div class="receipt">
-        <div><strong id="receipt-number"></strong><span id="countdown" role="timer" aria-label="Time remaining"></span></div>
-        <p id="receipt-items"></p>
-        <p id="destination"></p>
-      </div>
-      <p class="disclaimer">Demo tracking · No real delivery or charge</p>
-      <button class="action" id="done">Back to menu</button>
+    <section id="review" hidden>
+      <button type="button" class="back" id="back-request">← Edit details</button>
+      <h3 id="review-heading"></h3>
+      <div id="request-text"></div>
+      <p id="next-step"></p>
+      <a id="email-request" class="action">Open email draft <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="desk-link" href="tel:+911544015955"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call +91 154 401 5955</a>
+      <button id="copy" type="button">Copy request</button>
+      <textarea id="list-copy" readonly aria-label="Request for manual copying" hidden></textarea>
+      <p class="fine">maharajahotelsgnr@gmail.com</p>
     </section>
   </dialog>
   <div role="status" id="status" aria-atomic="true"></div>

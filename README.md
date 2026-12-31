@@ -2,19 +2,27 @@
 
 [Open the website](https://anupsoniask2002-svg.github.io/maharaja-hotel/)
 
-An illustrated North Indian restaurant website built with HTML, CSS and JavaScript. The sample menu includes vegetarian filters, meal pairings, a cart with rupee totals and a simulated delivery tracker.
-
-The [Google Maps listing](https://maps.app.goo.gl/NPa35xaKD4rY3LwV9) identifies the hotel on Suratgarh Road in Hardeep Colony, Sri Ganganagar, Rajasthan 335001. The [hotel website](https://mymaharajahotel.com/sgnr/index.html) lists the Madira Bar, contact details and nearby landmark. The illustrations, menu and delivery simulation belong to this demo.
+An illustrated hotel website built with HTML, CSS and JavaScript. Guests can request a room reservation or choose dishes for in-room dining.
 
 ![Illustrated palace and elephant](assets/scene.webp)
 
-## Try the checkout
+## Room reservations
 
-1. Add a dish, then open **My Order**.
-2. Choose **Continue to delivery**. Type a sample address or allow the browser to use your current location.
-3. Select **Place order** to start the 15-minute demo. Reopen tracking from **My Order** while the page remains open.
+Select **Reserve a Room** or choose a category in **Rooms & Suites**. Enter check-in and checkout dates, the number of guests, a name and a phone number. Dates use the hotel's time zone in India. The form estimates the cost of one room for one or two guests. Larger groups can request a quote.
 
-The site does not submit orders, charge customers or dispatch deliveries. Cart quantities are saved locally in the browser. The latest delivery destination and countdown stay in page memory and disappear on reload.
+## Room service
+
+Select dishes in **Dining**, then open **Room Service**. Check the quantities, enter the room number and name on the reservation, and add any special requests. Dishes and prices are examples.
+
+## How requests reach reception
+
+The review screen lets guests copy the request, open a prepared email or call the hotel. Guests must send their email from their own mail app. The hotel confirms availability, prices and timing. This static website has no live inventory, room verification, payment processing or automatic dispatch.
+
+Only dish quantities are saved to local storage. Guest details are cleared from the form when the panel closes. The site does not request location permission.
+
+## Sources
+
+The [hotel website](https://mymaharajahotel.com/sgnr/index.html) lists the room categories, indicative tariffs, check-in and checkout times, room service and contact details. The [Google Maps listing](https://maps.app.goo.gl/NPa35xaKD4rY3LwV9) identifies the hotel on Suratgarh Road in Hardeep Colony. The artwork is illustrative.
 
 ## Run locally
 
@@ -24,13 +32,13 @@ From the repository root, run the following command with Python 3 installed.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost](http://127.0.0.1:8000/). Browser geolocation requires a secure context such as localhost or HTTPS. No build or package installation is required.
+Open [localhost](http://127.0.0.1:8000/). No build or package installation is required.
 
 ## Edit the site
 
-- `index.html` contains the page and checkout markup.
-- `menu.js` contains dishes, prices, pairings, cart controls and simulated tracking.
+- `index.html` contains room categories and rates, contact details, and guest forms.
+- `menu.js` contains the sample menu, rate calculations, validation, email drafts, and header behaviour.
 - `style.css` contains responsive layouts and reduced-motion styles.
-- `assets/` contains original illustrations, local fonts and their license files.
+- `assets/` contains original illustrations, local fonts and their licenses.
 
 GitHub Pages serves the root of the `main` branch.
