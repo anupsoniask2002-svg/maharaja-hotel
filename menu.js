@@ -70,6 +70,7 @@ document.addEventListener('click',event=>{
   const ids=pair===undefined ? [Number(plus??minus)] : pairs[pair];
   const delta=minus===undefined ? 1 : -1;
   if(delta===1 && ids.some(i=>quantities[i]>=99)) return announce('Limit of 99 per dish');
+  const origin=btn.closest('article,.pair');
   ids.forEach(i=>quantities[i]+=delta);
   render();
   try {localStorage.setItem(key,JSON.stringify(quantities));} catch {}
@@ -79,6 +80,7 @@ document.addEventListener('click',event=>{
     announce(message);
     if(delta>0)revealHeader();
   }
+  window.hotelMotion?.quantity(origin,delta);
   if(pair===undefined){
     const scope=panel.open?panel:$('#dishes');
     const next=scope.querySelector('[data-'+(minus===undefined?'plus':'minus')+'="'+i+'"]:not(:disabled)') ||
@@ -87,6 +89,7 @@ document.addEventListener('click',event=>{
   }
 });
 function filter(){
+  const before=window.hotelMotion?.positions();
   const cat=$('#categories [aria-pressed="true"]').textContent;
   let count=0;
   $$('#dishes article').forEach((el,i)=>{
@@ -96,6 +99,7 @@ function filter(){
   });
   $('#status').classList.remove('show');
   $('#status').textContent=count+(count===1?' dish shown':' dishes shown');
+  window.hotelMotion?.reflow(before);
 }
 $('#categories').addEventListener('click',e=>{
   if(!e.target.matches('button'))return;

@@ -39,6 +39,7 @@ Open [localhost](http://127.0.0.1:8000/). No build or package installation is re
 - `index.html` contains room categories and rates, contact details, and guest forms.
 - `menu.js` contains the sample menu, rate calculations, validation, email drafts, and header behaviour.
 - `style.css` contains responsive layouts and reduced-motion styles.
+- `motion.css` and `motion.js` animate the introduction, section artwork, filters, guest forms and room-service tray. Touch and wheel gestures spring back at the page boundaries. The system's reduced-motion setting disables these effects.
 - `assets/` contains original illustrations, local fonts and their licenses.
 
 GitHub Pages serves the root of the `main` branch.
